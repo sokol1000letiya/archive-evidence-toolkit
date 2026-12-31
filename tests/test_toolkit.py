@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from archive_evidence.io import (duplicates, load_csv, load_jsonl, load_obsidian, parse_locator,
+from archive_evidence.io import (audit_operations, duplicates, load_csv, load_jsonl, load_obsidian, parse_locator,
                                  parse_locator_details,
                                  review_queue, validate, write_csv, write_docx, write_markdown,
                                  write_obsidian)
@@ -57,6 +57,12 @@ class ToolkitTests(unittest.TestCase):
         text = Path("examples/sample_records.jsonl").read_text(encoding="utf-8").lower()
         for forbidden in ("и-49", "i49", "кумыков", "кавказ"):
             self.assertNotIn(forbidden, text)
+
+    def test_operation_audit_is_non_destructive_and_flags_no_conflict(self):
+        audit = audit_operations(self.records)
+        self.assertEqual(len(audit), 1)
+        self.assertEqual(audit[0]["record_indexes"], [1, 2])
+        self.assertFalse(audit[0]["has_conflict"])
 
 
 if __name__ == "__main__":

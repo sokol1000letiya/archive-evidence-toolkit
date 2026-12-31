@@ -87,6 +87,29 @@ def duplicate_groups(records: Iterable[EvidenceRecord]) -> list[list[EvidenceRec
     return [[records[index - 1] for index in indexes] for indexes in duplicates(records).values()]
 
 
+def audit_operations(records: Iterable[EvidenceRecord]) -> list[dict[str, object]]:
+    """Build a non-destructive operation audit for duplicate-safe aggregation."""
+    rows = list(records)
+    grouped: dict[str, list[tuple[int, EvidenceRecord]]] = {}
+    for index, record in enumerate(rows, 1):
+        grouped.setdefault(record.operation_id, []).append((index, record))
+    audit: list[dict[str, object]] = []
+    for operation_id, entries in grouped.items():
+        values = {(r.date_event, r.item, r.quantity, r.unit, r.money_rub, r.money_kop)
+                  for _, r in entries}
+        audit.append({
+            "operation_id": operation_id,
+            "canonical_record": min(index for index, _ in entries),
+            "record_indexes": [index for index, _ in entries],
+            "record_count": len(entries),
+            "layers": sorted({r.record_layer for _, r in entries}),
+            "sources": [r.source_pdf for _, r in entries],
+            "review_statuses": sorted({r.review_status for _, r in entries}),
+            "has_conflict": len(values) > 1,
+        })
+    return sorted(audit, key=lambda row: str(row["operation_id"]))
+
+
 def write_csv(records: Iterable[EvidenceRecord], path: str | Path) -> None:
     records = list(records)
     fieldnames = list(EvidenceRecord.__dataclass_fields__)

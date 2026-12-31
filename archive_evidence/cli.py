@@ -4,7 +4,7 @@ import argparse
 import json
 import sys
 
-from .io import (duplicates, load_csv, load_jsonl, load_obsidian, review_queue, validate, write_csv, write_docx,
+from .io import (audit_operations, duplicates, load_csv, load_jsonl, load_obsidian, review_queue, validate, write_csv, write_docx,
                  write_json, write_markdown, write_obsidian)
 
 
@@ -18,6 +18,9 @@ def main(argv: list[str] | None = None) -> int:
 
     review = sub.add_parser("review")
     review.add_argument("input")
+
+    audit = sub.add_parser("audit")
+    audit.add_argument("input")
 
     import_command = sub.add_parser("import")
     import_command.add_argument("input")
@@ -54,6 +57,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "review":
         queue = review_queue(records)
         print(json.dumps([record.to_dict() for record in queue], ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "audit":
+        print(json.dumps(audit_operations(records), ensure_ascii=False, indent=2))
         return 0
 
     if args.format == "csv":

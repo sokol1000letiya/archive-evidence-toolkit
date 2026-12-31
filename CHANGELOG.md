@@ -26,3 +26,8 @@
 
 - Added structured PDF page and image-coordinate locators.
 - Added validation for page numbers and bounding-box fields.
+
+## 0.2.3 - 2026-12-31
+
+- Added a non-destructive operation audit for duplicate-safe aggregation.
+- Added conflict detection across repeated source layers.

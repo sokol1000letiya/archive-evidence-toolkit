@@ -26,6 +26,7 @@ python -m archive_evidence deduplicate examples/sample_records.jsonl
 python -m archive_evidence export examples/sample_records.jsonl --format csv --output /tmp/archive.csv
 python -m archive_evidence export examples/sample_records.jsonl --format markdown --output /tmp/archive.md
 python -m archive_evidence review examples/sample_records.jsonl
+python -m archive_evidence audit examples/sample_records.jsonl
 python -m archive_evidence export examples/sample_records.jsonl --format obsidian --output /tmp/archive.md
 python -m archive_evidence export examples/sample_records.jsonl --format docx --output /tmp/archive.docx
 python -m archive_evidence import /tmp/archive.csv --format csv --output /tmp/reimported.json
@@ -34,6 +35,8 @@ python -m archive_evidence import /tmp/archive.csv --format csv --output /tmp/re
 The input format is JSON Lines: one evidence record per line. CSV and the compact Obsidian export can be imported back into JSON. A complete synthetic example is in `examples/sample_records.jsonl`.
 
 Source locators can include a PDF page and an optional image rectangle, for example `document.pdf#page=12&x=10&y=20&w=100&h=80`.
+
+`audit` groups records by `operation_id` without deleting repeated source copies. It reports the canonical row, all linked rows, layers, source locators, review states, and whether the operation has conflicting values.
 
 ## Why this project exists
 
