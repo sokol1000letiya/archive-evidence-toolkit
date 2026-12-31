@@ -6,7 +6,7 @@ from pathlib import Path
 from archive_evidence.io import (audit_operations, duplicates, load_csv, load_jsonl, load_obsidian, parse_locator,
                                  parse_locator_details,
                                  review_queue, validate, write_csv, write_docx, write_markdown,
-                                 write_obsidian)
+                                 write_obsidian, write_audit)
 
 
 class ToolkitTests(unittest.TestCase):
@@ -63,6 +63,15 @@ class ToolkitTests(unittest.TestCase):
         self.assertEqual(len(audit), 1)
         self.assertEqual(audit[0]["record_indexes"], [1, 2])
         self.assertFalse(audit[0]["has_conflict"])
+
+    def test_operation_audit_exports_json_and_csv(self):
+        with tempfile.TemporaryDirectory() as directory:
+            json_path = Path(directory) / "audit.json"
+            csv_path = Path(directory) / "audit.csv"
+            write_audit(self.records, json_path)
+            write_audit(self.records, csv_path, "csv")
+            self.assertIn("DEMO-OP-001", json_path.read_text(encoding="utf-8"))
+            self.assertIn("record_indexes", csv_path.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

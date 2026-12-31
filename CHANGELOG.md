@@ -31,3 +31,8 @@
 
 - Added a non-destructive operation audit for duplicate-safe aggregation.
 - Added conflict detection across repeated source layers.
+
+## 0.2.4 - 2026-12-31
+
+- Added JSON/CSV persistence for operation audits.
+- Added CI smoke checks for validation and audit commands.

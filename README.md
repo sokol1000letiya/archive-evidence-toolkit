@@ -26,7 +26,7 @@ python -m archive_evidence deduplicate examples/sample_records.jsonl
 python -m archive_evidence export examples/sample_records.jsonl --format csv --output /tmp/archive.csv
 python -m archive_evidence export examples/sample_records.jsonl --format markdown --output /tmp/archive.md
 python -m archive_evidence review examples/sample_records.jsonl
-python -m archive_evidence audit examples/sample_records.jsonl
+python -m archive_evidence audit examples/sample_records.jsonl --format csv --output /tmp/audit.csv
 python -m archive_evidence export examples/sample_records.jsonl --format obsidian --output /tmp/archive.md
 python -m archive_evidence export examples/sample_records.jsonl --format docx --output /tmp/archive.docx
 python -m archive_evidence import /tmp/archive.csv --format csv --output /tmp/reimported.json

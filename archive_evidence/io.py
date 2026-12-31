@@ -110,6 +110,27 @@ def audit_operations(records: Iterable[EvidenceRecord]) -> list[dict[str, object
     return sorted(audit, key=lambda row: str(row["operation_id"]))
 
 
+def write_audit(records: Iterable[EvidenceRecord], path: str | Path, format: str = "json") -> None:
+    """Persist an operation audit as JSON or a flattened CSV."""
+    rows = audit_operations(records)
+    target = Path(path)
+    if format == "json":
+        target.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        return
+    if format != "csv":
+        raise ValueError("audit format must be json or csv")
+    fieldnames = ["operation_id", "canonical_record", "record_indexes", "record_count",
+                  "layers", "sources", "review_statuses", "has_conflict"]
+    with target.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+        for row in rows:
+            flattened = dict(row)
+            for key in ("record_indexes", "layers", "sources", "review_statuses"):
+                flattened[key] = " | ".join(str(value) for value in flattened[key])
+            writer.writerow(flattened)
+
+
 def write_csv(records: Iterable[EvidenceRecord], path: str | Path) -> None:
     records = list(records)
     fieldnames = list(EvidenceRecord.__dataclass_fields__)
