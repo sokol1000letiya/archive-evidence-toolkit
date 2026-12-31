@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "Archive Evidence Toolkit"
+message: "If you use this software, please cite the repository."
+type: software
+authors:
+  - family-names: "Archive Evidence Toolkit maintainers"
+    given-names: ""
+repository-code: "https://github.com/sokol1000letiya/archive-evidence-toolkit"
+license: MIT
+version: 0.3.0
+date-released: 2026-12-03

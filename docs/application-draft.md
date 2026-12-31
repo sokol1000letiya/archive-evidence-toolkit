@@ -18,6 +18,14 @@ Primary maintainer.
 
 ## Current status
 
-Version 0.1.0 is a local MVP with a public-ready software structure, synthetic examples, three unit tests, a data model, and a continuous-integration workflow. Before applying, the project should be placed in a public GitHub repository, the maintainer profile should be public, and the repository should receive several real development commits and a tagged release.
+Version 0.3.0 is a public research-software release with a validated evidence
+model, nine unit tests, duplicate-aware operation audits, CSV/JSON/Markdown/
+Obsidian/DOCX exports, a reproducible offline demo, CI, a public roadmap and
+contributor/security guidance. The repository intentionally contains only
+synthetic, domain-neutral fixtures.
 
-No adoption, download, or user numbers are claimed here. They should be added only when they can be verified from the public repository.
+No adoption, download, or user numbers are claimed here. They should be added
+only when they can be verified from the public repository. The project is
+important because it addresses a recurring integrity problem in handwritten
+source work: preserving page-level provenance while distinguishing repeated
+copies of the same historical operation.

@@ -1,13 +1,13 @@
 # Changelog
 
-## 0.1.0 - 2026-12-31
+## 0.3.0 - 2026-12-03
 
-- Added the first evidence record schema.
-- Added JSONL validation.
-- Added conservative duplicate detection by operation, date, item, and quantity.
-- Added CSV and Markdown exports.
-- Added synthetic examples and unit tests.
-# Changelog
+- Added a reproducible offline synthetic demo script.
+- Added research-software positioning, scope and citation guidance.
+- Added `CITATION.cff`, public roadmap, security policy and code of conduct.
+- Added issue forms and a pull-request checklist focused on provenance/privacy.
+- Added a safe maintainer/Codex workflow document.
+- Made package metadata more discoverable for research-software users.
 
 ## 0.2.0 - 2026-12-31
 

@@ -4,13 +4,27 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "archive-evidence-toolkit"
-version = "0.2.0"
-description = "Traceable data extraction for handwritten archival sources"
+version = "0.3.0"
+description = "Traceable, reviewable data extraction for handwritten archival sources"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [{name = "Archive Evidence Toolkit maintainers"}]
 dependencies = []
+keywords = ["digital-humanities", "archival-research", "handwriting", "provenance", "research-software"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.urls]
+Homepage = "https://github.com/sokol1000letiya/archive-evidence-toolkit"
+Repository = "https://github.com/sokol1000letiya/archive-evidence-toolkit"
+Issues = "https://github.com/sokol1000letiya/archive-evidence-toolkit/issues"
 
 [project.scripts]
 archive-evidence = "archive_evidence.cli:main"

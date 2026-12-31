@@ -16,6 +16,21 @@ The toolkit stores an archival observation together with:
 
 The repository contains code, schemas, tests, and synthetic examples. Research scans and private archival notes are kept outside the public software repository.
 
+## Why it matters
+
+Historical transcription is not only OCR. A single event can appear in a letter,
+a ledger and a later summary. If those layers are flattened, totals are easily
+counted twice and a future reader cannot tell which number came from which page.
+Archive Evidence Toolkit makes that chain explicit:
+
+`source record -> historical operation -> summary`
+
+Each layer keeps its own locator, while `operation_id` lets an audit show related
+copies without deleting evidence. Uncertain readings remain visible instead of
+being silently promoted to facts. This makes the project useful for archives,
+libraries, museums, family-history projects and digital-humanities teams that
+need a small, inspectable alternative to an opaque spreadsheet.
+
 ## Current release
 
 The command line interface can:
@@ -38,15 +53,66 @@ Source locators can include a PDF page and an optional image rectangle, for exam
 
 `audit` groups records by `operation_id` without deleting repeated source copies. It reports the canonical row, all linked rows, layers, source locators, review states, and whether the operation has conflicting values.
 
+## Reproducible demo
+
+The demo is deliberately synthetic and runs without network access or optional
+dependencies:
+
+```bash
+./scripts/demo.sh
+```
+
+It validates the fixture, creates a duplicate-aware audit, builds CSV and
+Markdown exports, and prints the output directory. The same commands can be
+copied into a notebook, a CI job or a teaching workshop.
+
+For a clean local install:
+
+```bash
+python3 -m pip install .
+archive-evidence validate examples/sample_records.jsonl
+```
+
+## Research-software guarantees
+
+- **Traceability:** every numeric or textual observation can point to a PDF page,
+  folio and optional image rectangle.
+- **Uncertainty is data:** unclear handwriting is recorded as uncertainty and
+  review status, not erased by normalization.
+- **Duplicate-aware totals:** audits connect repeated copies of one operation;
+  they do not silently discard the original records.
+- **Round-trip exports:** CSV, JSON, Markdown, Obsidian and DOCX exports are
+  generated from the same validated record model.
+- **No hidden corpus:** public fixtures are synthetic, so the repository can be
+  cloned, tested and reused without access to a private collection.
+
+## Scope and non-goals
+
+This is an evidence-organization toolkit, not an OCR engine, an automatic
+historian, or a replacement for reading the scan. Human review remains part of
+the workflow. The package does not claim that a normalized value is correct
+unless a researcher records and approves that decision.
+
 ## Why this project exists
 
 Handwritten archival work often mixes three different layers: the original record, the historical operation described by it, and a later summary table. Mixing them causes duplicated totals and citations that cannot be checked. This toolkit keeps those layers connected but distinct.
 
 ## Roadmap
 
-- add PDF-image locator helpers;
-- add import adapters for Obsidian notes and existing tabular data;
-- publish a versioned schema and example corpus with clear reuse rights.
+See [ROADMAP.md](ROADMAP.md) for the public, versioned plan. Near-term work is
+focused on better page-image annotation, larger licensed synthetic fixtures,
+and interoperability with research data packages. Feature requests should
+include a concrete evidence-traceability use case.
+
+Maintainer automation and Codex usage are documented in
+[docs/maintainer-workflow.md](docs/maintainer-workflow.md); the project keeps
+human review in the loop for schema, provenance and release decisions.
+
+## Citation
+
+If the toolkit is useful in a paper, teaching package or dataset, cite the
+repository using [CITATION.cff](CITATION.cff). Please do not publish private
+scans or personal data in an issue or pull request.
 
 ## Maintainer
 

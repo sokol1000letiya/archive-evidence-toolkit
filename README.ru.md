@@ -8,12 +8,32 @@
 
 В репозитории находятся код, схема, тесты и синтетический пример. Архивные сканы и закрытые исследовательские заметки сюда не включаются.
 
+## Зачем нужен проект
+
+Одна историческая операция может повторяться в письме, ведомости и поздней
+сводке. Если свести эти записи в одну строку, появляются двойной счёт и
+непроверяемые цифры. Toolkit сохраняет три связанных, но не смешанных слоя:
+`источник -> операция -> сводка`. Локатор страницы остаётся у каждой записи,
+а `operation_id` показывает повторы без удаления источника. Неразборчивое
+чтение остаётся явной неопределённостью, а не превращается автоматически в
+«точный» факт.
+
+Проект рассчитан на архивы, библиотеки, музеи, генеалогические и
+цифрово-гуманитарные проекты, которым нужен небольшой проверяемый слой данных
+вместо непрозрачной таблицы.
+
 ## Запуск
 
 ```bash
-python -m archive_evidence validate examples/sample_records.jsonl
-python -m archive_evidence deduplicate examples/sample_records.jsonl
-python -m archive_evidence export examples/sample_records.jsonl --format csv --output /tmp/archive.csv
+python3 -m archive_evidence validate examples/sample_records.jsonl
+python3 -m archive_evidence deduplicate examples/sample_records.jsonl
+python3 -m archive_evidence export examples/sample_records.jsonl --format csv --output /tmp/archive.csv
+./scripts/demo.sh
 ```
 
-Следующие версии добавят очередь сомнительных чтений, импорт заметок Obsidian, экспорт в Word и помощники для ссылок на изображения PDF.
+Демо использует только синтетические данные и работает без сети. Оно проверяет
+данные, строит аудит повторов и делает CSV/Markdown-экспорты.
+
+Подробный план находится в [ROADMAP.md](ROADMAP.md), правила безопасного
+сообщения об уязвимостях — в [SECURITY.md](SECURITY.md), а правила участия — в
+[CONTRIBUTING.md](CONTRIBUTING.md).

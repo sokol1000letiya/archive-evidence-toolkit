@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest a focused improvement to evidence traceability.
+title: "feature: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Research problem
+      description: What traceability or review problem should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy and evidence
+      options:
+        - label: I will use synthetic or clearly licensed examples.
+          required: true
+        - label: The proposal does not silently delete source evidence.
+          required: true
