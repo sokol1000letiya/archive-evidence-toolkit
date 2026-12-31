@@ -3,7 +3,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from archive_evidence.io import duplicates, load_jsonl, parse_locator, review_queue, validate, write_docx, write_markdown
+from archive_evidence.io import (duplicates, load_csv, load_jsonl, load_obsidian, parse_locator,
+                                 review_queue, validate, write_csv, write_docx, write_markdown,
+                                 write_obsidian)
 
 
 class ToolkitTests(unittest.TestCase):
@@ -34,6 +36,20 @@ class ToolkitTests(unittest.TestCase):
             target = Path(directory) / "evidence.docx"
             write_docx(self.records, target)
             self.assertTrue(target.read_bytes().startswith(b"PK"))
+
+    def test_csv_and_obsidian_round_trip(self):
+        with tempfile.TemporaryDirectory() as directory:
+            csv_path = Path(directory) / "records.csv"
+            md_path = Path(directory) / "records.md"
+            write_csv(self.records, csv_path)
+            write_obsidian(self.records, md_path)
+            self.assertEqual(len(load_csv(csv_path)), 2)
+            imported = load_obsidian(md_path)
+            self.assertEqual([r.operation_id for r in imported], ["DEMO-OP-001", "DEMO-OP-001"])
+
+            json_path = Path(directory) / "records.json"
+            json_path.write_text('[{"source_id":"S","operation_id":"O","source_pdf":"demo.pdf"}]', encoding="utf-8")
+            self.assertEqual(load_jsonl(json_path)[0].operation_id, "O")
 
 
 if __name__ == "__main__":

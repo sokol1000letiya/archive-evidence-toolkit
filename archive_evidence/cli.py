@@ -4,7 +4,7 @@ import argparse
 import json
 import sys
 
-from .io import (duplicates, load_jsonl, review_queue, validate, write_csv, write_docx,
+from .io import (duplicates, load_csv, load_jsonl, load_obsidian, review_queue, validate, write_csv, write_docx,
                  write_json, write_markdown, write_obsidian)
 
 
@@ -19,12 +19,23 @@ def main(argv: list[str] | None = None) -> int:
     review = sub.add_parser("review")
     review.add_argument("input")
 
+    import_command = sub.add_parser("import")
+    import_command.add_argument("input")
+    import_command.add_argument("--format", choices=("csv", "obsidian"), required=True)
+    import_command.add_argument("--output", required=True)
+
     export = sub.add_parser("export")
     export.add_argument("input")
     export.add_argument("--format", choices=("csv", "markdown", "json", "obsidian", "docx"), required=True)
     export.add_argument("--output", required=True)
 
     args = parser.parse_args(argv)
+    if args.command == "import":
+        records = load_csv(args.input) if args.format == "csv" else load_obsidian(args.input)
+        write_json(records, args.output)
+        print(f"imported {len(records)} records to {args.output}")
+        return 0
+
     records = load_jsonl(args.input)
 
     if args.command == "validate":

@@ -28,9 +28,10 @@ python -m archive_evidence export examples/sample_records.jsonl --format markdow
 python -m archive_evidence review examples/sample_records.jsonl
 python -m archive_evidence export examples/sample_records.jsonl --format obsidian --output /tmp/archive.md
 python -m archive_evidence export examples/sample_records.jsonl --format docx --output /tmp/archive.docx
+python -m archive_evidence import /tmp/archive.csv --format csv --output /tmp/reimported.json
 ```
 
-The input format is JSON Lines: one evidence record per line. A complete example is in `examples/sample_records.jsonl`.
+The input format is JSON Lines: one evidence record per line. CSV and the compact Obsidian export can be imported back into JSON. A complete synthetic example is in `examples/sample_records.jsonl`.
 
 ## Why this project exists
 

@@ -11,14 +11,51 @@ from .model import EvidenceRecord
 
 
 def load_jsonl(path: str | Path) -> list[EvidenceRecord]:
+    text = Path(path).read_text(encoding="utf-8")
+    if text.lstrip().startswith("["):
+        try:
+            data = json.loads(text)
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"invalid JSON: {exc.msg}") from exc
+        if not isinstance(data, list):
+            raise ValueError("JSON input must be an array of records")
+        return [EvidenceRecord.from_dict(item) for item in data]
     records: list[EvidenceRecord] = []
-    for line_number, line in enumerate(Path(path).read_text(encoding="utf-8").splitlines(), 1):
+    for line_number, line in enumerate(text.splitlines(), 1):
         if not line.strip() or line.lstrip().startswith("#"):
             continue
         try:
             records.append(EvidenceRecord.from_dict(json.loads(line)))
         except json.JSONDecodeError as exc:
             raise ValueError(f"line {line_number}: invalid JSON: {exc.msg}") from exc
+    return records
+
+
+def load_csv(path: str | Path) -> list[EvidenceRecord]:
+    """Load a tabular export whose headers use the evidence field names."""
+    with Path(path).open(encoding="utf-8", newline="") as handle:
+        return [EvidenceRecord.from_dict(row) for row in csv.DictReader(handle)]
+
+
+def load_obsidian(path: str | Path) -> list[EvidenceRecord]:
+    """Load the compact bullet format produced by :func:`write_obsidian`."""
+    records: list[EvidenceRecord] = []
+    current: dict[str, str] | None = None
+    key_map = {"source": "source_pdf", "layer": "record_layer", "date": "date_event",
+               "item": "item", "quantity": "quantity", "money": "money_rub",
+               "review": "review_status", "uncertainty": "uncertainty"}
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            if current:
+                records.append(EvidenceRecord.from_dict(current))
+            current = {"operation_id": line[3:].strip(), "source_id": line[3:].strip()}
+        elif current is not None and line.startswith("- ") and ": " in line:
+            key, value = line[2:].split(": ", 1)
+            field = key_map.get(key)
+            if field:
+                current[field] = value.strip("`")
+    if current:
+        records.append(EvidenceRecord.from_dict(current))
     return records
 
 

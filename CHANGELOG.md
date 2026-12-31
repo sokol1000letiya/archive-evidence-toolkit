@@ -16,3 +16,8 @@
 - Added JSON, Obsidian, and dependency-free DOCX exports.
 - Added source-locator parsing and workflow/schema documentation.
 - Replaced all examples with synthetic, domain-neutral records.
+
+## 0.2.1 - 2026-12-31
+
+- Added CSV and Obsidian import adapters.
+- Added round-trip tests for tabular and note exports.
