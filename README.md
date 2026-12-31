@@ -33,6 +33,8 @@ python -m archive_evidence import /tmp/archive.csv --format csv --output /tmp/re
 
 The input format is JSON Lines: one evidence record per line. CSV and the compact Obsidian export can be imported back into JSON. A complete synthetic example is in `examples/sample_records.jsonl`.
 
+Source locators can include a PDF page and an optional image rectangle, for example `document.pdf#page=12&x=10&y=20&w=100&h=80`.
+
 ## Why this project exists
 
 Handwritten archival work often mixes three different layers: the original record, the historical operation described by it, and a later summary table. Mixing them causes duplicated totals and citations that cannot be checked. This toolkit keeps those layers connected but distinct.

@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from archive_evidence.io import (duplicates, load_csv, load_jsonl, load_obsidian, parse_locator,
+                                 parse_locator_details,
                                  review_queue, validate, write_csv, write_docx, write_markdown,
                                  write_obsidian)
 
@@ -32,6 +33,7 @@ class ToolkitTests(unittest.TestCase):
 
     def test_locator_parser_and_docx_export(self):
         self.assertEqual(parse_locator("demo.pdf#page=12"), ("demo.pdf", 12))
+        self.assertEqual(parse_locator_details("demo.pdf#page=12&x=10&y=20&w=100&h=80").width, 100)
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory) / "evidence.docx"
             write_docx(self.records, target)
@@ -50,6 +52,11 @@ class ToolkitTests(unittest.TestCase):
             json_path = Path(directory) / "records.json"
             json_path.write_text('[{"source_id":"S","operation_id":"O","source_pdf":"demo.pdf"}]', encoding="utf-8")
             self.assertEqual(load_jsonl(json_path)[0].operation_id, "O")
+
+    def test_public_fixture_has_no_project_specific_identifiers(self):
+        text = Path("examples/sample_records.jsonl").read_text(encoding="utf-8").lower()
+        for forbidden in ("и-49", "i49", "кумыков", "кавказ"):
+            self.assertNotIn(forbidden, text)
 
 
 if __name__ == "__main__":

@@ -13,6 +13,7 @@ class EvidenceRecord:
     source_id: str
     operation_id: str
     source_pdf: str
+    image_bbox: str = ""  # optional x,y,width,height in source-image pixels
     date_document: str = ""
     date_event: str = ""
     record_type: str = ""
@@ -58,6 +59,10 @@ class EvidenceRecord:
             errors.append("record_layer must be source, operation, or summary")
         if self.review_status not in {"unreviewed", "reviewed", "uncertain", "approved"}:
             errors.append("review_status must be unreviewed, reviewed, uncertain, or approved")
+        if self.image_bbox:
+            parts = [part.strip() for part in self.image_bbox.split(",")]
+            if len(parts) != 4 or any(not part for part in parts):
+                errors.append("image_bbox must be x,y,width,height")
         return errors
 
     def fingerprint(self) -> tuple[str, str, str, str]:

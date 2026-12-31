@@ -21,3 +21,8 @@
 
 - Added CSV and Obsidian import adapters.
 - Added round-trip tests for tabular and note exports.
+
+## 0.2.2 - 2026-12-31
+
+- Added structured PDF page and image-coordinate locators.
+- Added validation for page numbers and bounding-box fields.

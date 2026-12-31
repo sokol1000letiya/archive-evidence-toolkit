@@ -4,6 +4,7 @@ import csv
 import json
 import re
 import zipfile
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
 
@@ -127,12 +128,40 @@ def write_json(records: Iterable[EvidenceRecord], path: str | Path) -> None:
     )
 
 
-def parse_locator(locator: str) -> tuple[str, int | None]:
-    """Split ``file.pdf#page=12`` into a file and an optional PDF page."""
-    match = re.fullmatch(r"(.+?)(?:#page=(\d+))?", locator.strip())
+@dataclass(frozen=True)
+class SourceLocator:
+    file: str
+    page: int | None = None
+    x: int | None = None
+    y: int | None = None
+    width: int | None = None
+    height: int | None = None
+
+
+def parse_locator_details(locator: str) -> SourceLocator:
+    """Parse ``file.pdf#page=12&x=10&y=20&w=100&h=80`` locators."""
+    match = re.fullmatch(r"([^#]+)(?:#(.+))?", locator.strip())
     if not match:
         raise ValueError(f"invalid source locator: {locator}")
-    return match.group(1), int(match.group(2)) if match.group(2) else None
+    values: dict[str, int] = {}
+    for pair in (match.group(2) or "").split("&"):
+        if not pair:
+            continue
+        key, _, value = pair.partition("=")
+        if key in {"page", "x", "y", "w", "h"}:
+            if not value.isdigit() or int(value) < 0:
+                raise ValueError(f"invalid locator value: {key}={value}")
+            values[key] = int(value)
+    if "page" in values and values["page"] == 0:
+        raise ValueError("PDF pages start at 1")
+    return SourceLocator(match.group(1), values.get("page"), values.get("x"), values.get("y"),
+                         values.get("w"), values.get("h"))
+
+
+def parse_locator(locator: str) -> tuple[str, int | None]:
+    """Backward-compatible file/page view of a source locator."""
+    parsed = parse_locator_details(locator)
+    return parsed.file, parsed.page
 
 
 def write_obsidian(records: Iterable[EvidenceRecord], path: str | Path) -> None:
