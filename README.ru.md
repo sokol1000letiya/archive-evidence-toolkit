@@ -44,6 +44,10 @@ python3 -m archive_evidence report examples/demo_corpus.jsonl --output /tmp/arch
 детерминированный benchmark запускается командой
 `python3 benchmarks/run_benchmark.py`.
 
+Workflow `publish-demo` умеет публиковать этот синтетический HTML-аудит как
+статическое GitHub Pages демо. В нём нет закрытых сканов, внешнего JavaScript и
+трекеров.
+
 Подробный план находится в [ROADMAP.md](ROADMAP.md), правила безопасного
 сообщения об уязвимостях — в [SECURITY.md](SECURITY.md), а правила участия — в
 [CONTRIBUTING.md](CONTRIBUTING.md).
