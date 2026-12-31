@@ -19,8 +19,14 @@
 
 ## 0.4.1 - 2026-12-03
 
-- added a GitHub Pages workflow for the public synthetic HTML demo;
-- documented the no-tracking, no-private-data demo deployment.
+- added a workflow for building and downloading the public synthetic HTML demo;
+- documented the no-tracking, no-private-data demo artifact.
+
+## 0.4.2 - 2026-12-03
+
+- changed the demo workflow to upload a standalone artifact without requiring
+  repository Pages settings;
+- kept hosted Pages as an optional deployment path rather than a CI dependency.
 
 ## 0.2.0 - 2026-12-31
 

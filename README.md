@@ -87,9 +87,10 @@ The machine-readable contract is in
 the deterministic integrity benchmark runs with
 `python3 benchmarks/run_benchmark.py`.
 
-The synthetic audit can also be published as a static GitHub Pages demo by the
-included `publish-demo` workflow. It contains no private scans and no external
-JavaScript or tracking code.
+The synthetic audit is built by the included `build-demo` workflow and attached
+to each successful Actions run as a downloadable artifact. It contains no
+private scans and no external JavaScript or tracking code. GitHub Pages can be
+enabled later if a hosted URL is needed.
 
 ## Research-software guarantees
 
