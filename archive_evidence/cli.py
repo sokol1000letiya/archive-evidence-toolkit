@@ -5,7 +5,7 @@ import json
 import sys
 
 from .io import (audit_operations, duplicates, load_csv, load_jsonl, load_obsidian, review_queue, validate, write_audit, write_csv, write_docx,
-                 write_json, write_markdown, write_obsidian)
+                 write_html_report, write_json, write_markdown, write_obsidian)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -23,6 +23,10 @@ def main(argv: list[str] | None = None) -> int:
     audit.add_argument("input")
     audit.add_argument("--format", choices=("json", "csv"), default="json")
     audit.add_argument("--output")
+
+    report = sub.add_parser("report")
+    report.add_argument("input")
+    report.add_argument("--output", required=True)
 
     import_command = sub.add_parser("import")
     import_command.add_argument("input")
@@ -68,6 +72,16 @@ def main(argv: list[str] | None = None) -> int:
             print(f"wrote {len(rows)} operation audits to {args.output}")
         else:
             print(json.dumps(rows, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "report":
+        errors = validate(records)
+        if errors:
+            for error in errors:
+                print(error, file=sys.stderr)
+            return 1
+        write_html_report(records, args.output)
+        print(f"wrote HTML report for {len(records)} records to {args.output}")
         return 0
 
     if args.format == "csv":

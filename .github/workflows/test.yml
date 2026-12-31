@@ -21,3 +21,5 @@ jobs:
       - run: python -m archive_evidence validate examples/sample_records.jsonl
       - run: python -m archive_evidence audit examples/sample_records.jsonl --format csv --output /tmp/audit.csv
       - run: ./scripts/demo.sh
+      - run: python -m archive_evidence report examples/demo_corpus.jsonl --output /tmp/archive-report.html
+      - run: python benchmarks/run_benchmark.py

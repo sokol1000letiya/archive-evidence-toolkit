@@ -46,6 +46,7 @@ python -m archive_evidence export examples/sample_records.jsonl --format csv --o
 python -m archive_evidence export examples/sample_records.jsonl --format markdown --output /tmp/archive.md
 python -m archive_evidence review examples/sample_records.jsonl
 python -m archive_evidence audit examples/sample_records.jsonl --format csv --output /tmp/audit.csv
+python -m archive_evidence report examples/demo_corpus.jsonl --output /tmp/archive-report.html
 python -m archive_evidence export examples/sample_records.jsonl --format obsidian --output /tmp/archive.md
 python -m archive_evidence export examples/sample_records.jsonl --format docx --output /tmp/archive.docx
 python -m archive_evidence import /tmp/archive.csv --format csv --output /tmp/reimported.json
@@ -56,6 +57,10 @@ The input format is JSON Lines: one evidence record per line. CSV and the compac
 Source locators can include a PDF page and an optional image rectangle, for example `document.pdf#page=12&x=10&y=20&w=100&h=80`.
 
 `audit` groups records by `operation_id` without deleting repeated source copies. It reports the canonical row, all linked rows, layers, source locators, review states, and whether the operation has conflicting values.
+
+`report` creates a self-contained HTML page with operation chains, review counts,
+conflict flags and source links. The report has no JavaScript or external assets,
+so it can be attached to a research note or opened offline.
 
 ## Reproducible demo
 
@@ -76,6 +81,11 @@ For a clean local install:
 python3 -m pip install .
 archive-evidence validate examples/sample_records.jsonl
 ```
+
+The machine-readable contract is in
+[schema/evidence-record.schema.json](schema/evidence-record.schema.json), and
+the deterministic integrity benchmark runs with
+`python3 benchmarks/run_benchmark.py`.
 
 ## Research-software guarantees
 

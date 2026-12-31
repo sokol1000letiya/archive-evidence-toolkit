@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import html
 import json
 import re
 import zipfile
@@ -129,6 +130,63 @@ def write_audit(records: Iterable[EvidenceRecord], path: str | Path, format: str
             for key in ("record_indexes", "layers", "sources", "review_statuses"):
                 flattened[key] = " | ".join(str(value) for value in flattened[key])
             writer.writerow(flattened)
+
+
+def write_html_report(records: Iterable[EvidenceRecord], path: str | Path) -> None:
+    """Write a self-contained, dependency-free HTML audit report."""
+    rows = list(records)
+    audits = audit_operations(rows)
+    uncertain = sum(record.review_status in {"unreviewed", "uncertain"} for record in rows)
+    conflicts = sum(bool(row["has_conflict"]) for row in audits)
+
+    def esc(value: object) -> str:
+        return html.escape(str(value), quote=True)
+
+    audit_rows = []
+    for row in audits:
+        status = "conflict" if row["has_conflict"] else "linked"
+        audit_rows.append(
+            "<tr><td><code>{}</code></td><td>{}</td><td>{}</td><td>{}</td>"
+            "<td>{}</td><td><span class=\"badge {}\">{}</span></td></tr>".format(
+                esc(row["operation_id"]), esc(row["record_count"]),
+                esc(", ".join(str(value) for value in row["layers"])),
+                esc("; ".join(str(value) for value in row["sources"])),
+                esc(", ".join(str(value) for value in row["review_statuses"])),
+                status, esc(status),
+            )
+        )
+    record_rows = []
+    for index, record in enumerate(rows, 1):
+        money = " ".join(part for part in (record.money_rub, record.money_kop) if part)
+        record_rows.append(
+            "<tr><td>{}</td><td><code>{}</code></td><td>{}</td><td>{}</td>"
+            "<td>{}</td><td><a href=\"{}\">{}</a></td><td>{}</td></tr>".format(
+                index, esc(record.operation_id), esc(record.record_layer),
+                esc(record.date_event), esc(" ".join(part for part in (record.quantity, record.unit) if part)),
+                esc(record.source_pdf), esc(money or "—"), esc(record.review_status),
+            )
+        )
+    document = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Archive Evidence Audit</title>
+<style>
+body{{font:15px/1.5 system-ui,-apple-system,sans-serif;max-width:1180px;margin:2rem auto;padding:0 1rem;color:#17202a;background:#fbfcfe}}
+h1,h2{{color:#163d67}} .cards{{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0 2rem}}
+.card{{background:#eef4fa;border-radius:10px;padding:1rem 1.4rem;min-width:130px}} .number{{font-size:1.8rem;font-weight:700}}
+table{{border-collapse:collapse;width:100%;margin:1rem 0 2rem;background:white}} th,td{{border:1px solid #d9e1e8;padding:.55rem;text-align:left;vertical-align:top}} th{{background:#e8f0f7}}
+code{{font-family:ui-monospace,SFMono-Regular,monospace}} a{{color:#1769aa}} .badge{{border-radius:1rem;padding:.15rem .5rem;background:#d7e9f8}} .badge.conflict{{background:#ffd9d9;color:#8a1717}}
+.note{{background:#fff8df;border-left:4px solid #e2b93b;padding:.8rem 1rem}}
+</style></head><body>
+<h1>Archive Evidence Audit</h1>
+<p class="note">Generated from validated evidence records. Repeated source copies are linked by operation ID; no source record is deleted.</p>
+<div class="cards"><div class="card"><div class="number">{len(rows)}</div>records</div>
+<div class="card"><div class="number">{len(audits)}</div>operations</div>
+<div class="card"><div class="number">{uncertain}</div>needs review</div>
+<div class="card"><div class="number">{conflicts}</div>conflicts</div></div>
+<h2>Operation chains</h2><table><thead><tr><th>Operation</th><th>Records</th><th>Layers</th><th>Sources</th><th>Review states</th><th>Audit state</th></tr></thead><tbody>{''.join(audit_rows)}</tbody></table>
+<h2>Evidence records</h2><table><thead><tr><th>#</th><th>Operation</th><th>Layer</th><th>Event date</th><th>Quantity</th><th>Money</th><th>Review</th></tr></thead><tbody>{''.join(record_rows)}</tbody></table>
+</body></html>"""
+    Path(path).write_text(document, encoding="utf-8")
 
 
 def write_csv(records: Iterable[EvidenceRecord], path: str | Path) -> None:

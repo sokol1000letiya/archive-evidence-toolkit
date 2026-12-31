@@ -9,6 +9,14 @@
 - Added a safe maintainer/Codex workflow document.
 - Made package metadata more discoverable for research-software users.
 
+## 0.4.0 - 2026-12-03
+
+- added a self-contained HTML audit report and `report` CLI command;
+- added an expanded synthetic corpus with intentional conflict and uncertainty;
+- added a public JSON Schema and deterministic integrity benchmark;
+- added a manual PyPI release workflow and monthly GitHub Actions Dependabot updates;
+- added CI checks for report generation and benchmark expectations.
+
 ## 0.2.0 - 2026-12-31
 
 - Added schema version 1.1 with source/operation/summary layers.

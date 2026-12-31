@@ -18,11 +18,15 @@ Primary maintainer.
 
 ## Current status
 
-Version 0.3.0 is a public research-software release with a validated evidence
-model, nine unit tests, duplicate-aware operation audits, CSV/JSON/Markdown/
+Version 0.4.0 is a public research-software release with a validated evidence
+model, thirteen unit tests, duplicate-aware operation audits, CSV/JSON/Markdown/
 Obsidian/DOCX exports, a reproducible offline demo, CI, a public roadmap and
 contributor/security guidance. The repository intentionally contains only
 synthetic, domain-neutral fixtures.
+
+The release also includes a self-contained HTML audit report, a formal JSON
+Schema, a deterministic integrity benchmark, a larger synthetic corpus with
+intentional conflicts and uncertainty, and a manual PyPI publishing workflow.
 
 No adoption, download, or user numbers are claimed here. They should be added
 only when they can be verified from the public repository. The project is

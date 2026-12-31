@@ -31,11 +31,18 @@
 python3 -m archive_evidence validate examples/sample_records.jsonl
 python3 -m archive_evidence deduplicate examples/sample_records.jsonl
 python3 -m archive_evidence export examples/sample_records.jsonl --format csv --output /tmp/archive.csv
+python3 -m archive_evidence report examples/demo_corpus.jsonl --output /tmp/archive-report.html
 ./scripts/demo.sh
 ```
 
 Демо использует только синтетические данные и работает без сети. Оно проверяет
 данные, строит аудит повторов и делает CSV/Markdown-экспорты.
+
+Команда `report` создаёт автономный HTML-отчёт с цепочками операций,
+неопределёнными чтениями, конфликтами и ссылками на страницы источников.
+Формальная JSON Schema находится в `schema/evidence-record.schema.json`, а
+детерминированный benchmark запускается командой
+`python3 benchmarks/run_benchmark.py`.
 
 Подробный план находится в [ROADMAP.md](ROADMAP.md), правила безопасного
 сообщения об уязвимостях — в [SECURITY.md](SECURITY.md), а правила участия — в

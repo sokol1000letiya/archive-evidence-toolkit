@@ -1,6 +1,7 @@
 import json
 import io
 import contextlib
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -9,7 +10,7 @@ from archive_evidence.cli import main
 from archive_evidence.io import (audit_operations, duplicates, load_csv, load_jsonl, load_obsidian, parse_locator,
                                  parse_locator_details,
                                  review_queue, validate, write_csv, write_docx, write_markdown,
-                                 write_obsidian, write_audit)
+                                 write_obsidian, write_audit, write_html_report)
 
 
 class ToolkitTests(unittest.TestCase):
@@ -89,6 +90,31 @@ class ToolkitTests(unittest.TestCase):
                     "--format", "json", "--output", str(target),
                 ]), 0)
             self.assertIn("DEMO-OP-001", target.read_text(encoding="utf-8"))
+
+    def test_demo_corpus_benchmark_properties(self):
+        records = load_jsonl("examples/demo_corpus.jsonl")
+        audits = audit_operations(records)
+        self.assertEqual(len(records), 6)
+        self.assertEqual(len(audits), 3)
+        self.assertEqual(sum(bool(row["has_conflict"]) for row in audits), 1)
+        self.assertEqual(len(review_queue(records)), 1)
+        self.assertTrue(any(row["record_count"] == 3 for row in audits))
+
+    def test_html_report_is_self_contained_and_auditable(self):
+        records = load_jsonl("examples/demo_corpus.jsonl")
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "report.html"
+            write_html_report(records, target)
+            text = target.read_text(encoding="utf-8")
+            self.assertIn("Archive Evidence Audit", text)
+            self.assertIn("DEMO-OP-002", text)
+            self.assertIn("conflict", text)
+            self.assertIn("demo-letter.pdf#page=4", text)
+
+    def test_public_json_schema_covers_record_fields(self):
+        schema = json.loads(Path("schema/evidence-record.schema.json").read_text(encoding="utf-8"))
+        fields = set(schema["properties"])
+        self.assertTrue({"source_id", "operation_id", "source_pdf", "uncertainty", "review_status"}.issubset(fields))
 
 
 if __name__ == "__main__":
