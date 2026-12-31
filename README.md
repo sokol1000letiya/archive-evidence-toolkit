@@ -16,7 +16,7 @@ The toolkit stores an archival observation together with:
 
 The repository contains code, schemas, tests, and synthetic examples. Research scans and private archival notes are kept outside the public software repository.
 
-## Current MVP
+## Current release
 
 The command line interface can:
 
@@ -25,6 +25,9 @@ python -m archive_evidence validate examples/sample_records.jsonl
 python -m archive_evidence deduplicate examples/sample_records.jsonl
 python -m archive_evidence export examples/sample_records.jsonl --format csv --output /tmp/archive.csv
 python -m archive_evidence export examples/sample_records.jsonl --format markdown --output /tmp/archive.md
+python -m archive_evidence review examples/sample_records.jsonl
+python -m archive_evidence export examples/sample_records.jsonl --format obsidian --output /tmp/archive.md
+python -m archive_evidence export examples/sample_records.jsonl --format docx --output /tmp/archive.docx
 ```
 
 The input format is JSON Lines: one evidence record per line. A complete example is in `examples/sample_records.jsonl`.
@@ -35,15 +38,13 @@ Handwritten archival work often mixes three different layers: the original recor
 
 ## Roadmap
 
-- add a review queue for uncertain readings;
 - add PDF-image locator helpers;
-- add DOCX export with source links;
-- add import adapters for Obsidian notes and existing archival tables;
+- add import adapters for Obsidian notes and existing tabular data;
 - publish a versioned schema and example corpus with clear reuse rights.
 
 ## Maintainer
 
-This is an early research-software release. It is maintained by the project author while it is being tested on archival handwriting from the North Caucasus.
+This is an early research-software release. It is maintained as a general-purpose tool for traceable work with handwritten historical sources.
 
 ## License
 

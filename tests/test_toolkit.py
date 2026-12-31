@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from archive_evidence.io import duplicates, load_jsonl, validate, write_markdown
+from archive_evidence.io import duplicates, load_jsonl, parse_locator, review_queue, validate, write_docx, write_markdown
 
 
 class ToolkitTests(unittest.TestCase):
@@ -22,8 +22,18 @@ class ToolkitTests(unittest.TestCase):
             target = Path(directory) / "evidence.md"
             write_markdown(self.records, target)
             text = target.read_text(encoding="utf-8")
-            self.assertIn("I49-O1-D001.pdf#page=12", text)
-            self.assertIn("I49-D001-SALT-1811-01", text)
+            self.assertIn("COLLECTION-DEMO-DOC-001.pdf#page=12", text)
+            self.assertIn("DEMO-OP-001", text)
+
+    def test_review_queue_only_returns_unreviewed_records(self):
+        self.assertEqual(len(review_queue(self.records)), 1)
+
+    def test_locator_parser_and_docx_export(self):
+        self.assertEqual(parse_locator("demo.pdf#page=12"), ("demo.pdf", 12))
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "evidence.docx"
+            write_docx(self.records, target)
+            self.assertTrue(target.read_bytes().startswith(b"PK"))
 
 
 if __name__ == "__main__":

@@ -7,3 +7,12 @@
 - Added conservative duplicate detection by operation, date, item, and quantity.
 - Added CSV and Markdown exports.
 - Added synthetic examples and unit tests.
+# Changelog
+
+## 0.2.0 - 2026-12-31
+
+- Added schema version 1.1 with source/operation/summary layers.
+- Added review statuses, confidence, reviewer, and review queue.
+- Added JSON, Obsidian, and dependency-free DOCX exports.
+- Added source-locator parsing and workflow/schema documentation.
+- Replaced all examples with synthetic, domain-neutral records.

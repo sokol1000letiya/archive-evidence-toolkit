@@ -4,7 +4,8 @@ import argparse
 import json
 import sys
 
-from .io import duplicates, load_jsonl, validate, write_csv, write_markdown
+from .io import (duplicates, load_jsonl, review_queue, validate, write_csv, write_docx,
+                 write_json, write_markdown, write_obsidian)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -15,9 +16,12 @@ def main(argv: list[str] | None = None) -> int:
         command = sub.add_parser(name)
         command.add_argument("input")
 
+    review = sub.add_parser("review")
+    review.add_argument("input")
+
     export = sub.add_parser("export")
     export.add_argument("input")
-    export.add_argument("--format", choices=("csv", "markdown"), required=True)
+    export.add_argument("--format", choices=("csv", "markdown", "json", "obsidian", "docx"), required=True)
     export.add_argument("--output", required=True)
 
     args = parser.parse_args(argv)
@@ -36,9 +40,20 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(duplicates(records), ensure_ascii=False, indent=2))
         return 0
 
+    if args.command == "review":
+        queue = review_queue(records)
+        print(json.dumps([record.to_dict() for record in queue], ensure_ascii=False, indent=2))
+        return 0
+
     if args.format == "csv":
         write_csv(records, args.output)
-    else:
+    elif args.format == "markdown":
         write_markdown(records, args.output)
+    elif args.format == "json":
+        write_json(records, args.output)
+    elif args.format == "obsidian":
+        write_obsidian(records, args.output)
+    else:
+        write_docx(records, args.output)
     print(f"wrote {len(records)} records to {args.output}")
     return 0

@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, asdict
+from dataclasses import MISSING, asdict, dataclass, fields
 from typing import Any
 
 
+SCHEMA_VERSION = "1.1"
 REQUIRED = ("source_id", "operation_id", "source_pdf")
 
 
@@ -15,6 +16,7 @@ class EvidenceRecord:
     date_document: str = ""
     date_event: str = ""
     record_type: str = ""
+    record_layer: str = "source"  # source, operation, or summary
     item: str = ""
     quantity: str = ""
     unit: str = ""
@@ -26,10 +28,22 @@ class EvidenceRecord:
     uncertainty: str = ""
     notes: str = ""
     duplicate_of: str = ""
+    review_status: str = "unreviewed"  # unreviewed, reviewed, uncertain, approved
+    confidence: str = ""
+    reviewed_by: str = ""
+    reviewed_at: str = ""
+    schema_version: str = SCHEMA_VERSION
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "EvidenceRecord":
-        values = {field: data.get(field, "") for field in cls.__dataclass_fields__}
+        values: dict[str, Any] = {}
+        for field in fields(cls):
+            if field.name in data:
+                values[field.name] = data[field.name]
+            elif field.default is not MISSING:
+                values[field.name] = field.default
+            else:
+                values[field.name] = ""
         return cls(**values)
 
     def to_dict(self) -> dict[str, str]:
@@ -40,8 +54,10 @@ class EvidenceRecord:
         for field in REQUIRED:
             if not getattr(self, field).strip():
                 errors.append(f"missing {field}")
-        if self.uncertainty and not self.uncertainty.strip():
-            errors.append("uncertainty must be text")
+        if self.record_layer not in {"source", "operation", "summary"}:
+            errors.append("record_layer must be source, operation, or summary")
+        if self.review_status not in {"unreviewed", "reviewed", "uncertain", "approved"}:
+            errors.append("review_status must be unreviewed, reviewed, uncertain, or approved")
         return errors
 
     def fingerprint(self) -> tuple[str, str, str, str]:
