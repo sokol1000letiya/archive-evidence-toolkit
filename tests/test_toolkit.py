@@ -1,8 +1,11 @@
 import json
+import io
+import contextlib
 import tempfile
 import unittest
 from pathlib import Path
 
+from archive_evidence.cli import main
 from archive_evidence.io import (audit_operations, duplicates, load_csv, load_jsonl, load_obsidian, parse_locator,
                                  parse_locator_details,
                                  review_queue, validate, write_csv, write_docx, write_markdown,
@@ -72,6 +75,20 @@ class ToolkitTests(unittest.TestCase):
             write_audit(self.records, csv_path, "csv")
             self.assertIn("DEMO-OP-001", json_path.read_text(encoding="utf-8"))
             self.assertIn("record_indexes", csv_path.read_text(encoding="utf-8"))
+
+    def test_cli_validate_and_audit_smoke(self):
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            self.assertEqual(main(["validate", "examples/sample_records.jsonl"]), 0)
+        self.assertIn("valid: 2 records", output.getvalue())
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "audit.json"
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(main([
+                    "audit", "examples/sample_records.jsonl",
+                    "--format", "json", "--output", str(target),
+                ]), 0)
+            self.assertIn("DEMO-OP-001", target.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

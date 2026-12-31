@@ -1,5 +1,8 @@
 # Archive Evidence Toolkit
 
+[![Тесты](https://github.com/sokol1000letiya/archive-evidence-toolkit/actions/workflows/test.yml/badge.svg)](https://github.com/sokol1000letiya/archive-evidence-toolkit/actions/workflows/test.yml)
+[![Лицензия: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Небольшой воспроизводимый инструмент для превращения рукописных исторических сканов в проверяемые исследовательские данные.
 
 Каждая запись хранит источник, операцию, текст, числовые значения, страницу PDF, архивный лист и статус неопределённости. Идентификатор операции позволяет распознать ситуацию, когда одна поставка или продажа повторно записана в письме, ведомости и годовой таблице.

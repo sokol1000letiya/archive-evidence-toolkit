@@ -1,5 +1,9 @@
 # Archive Evidence Toolkit
 
+[![Tests](https://github.com/sokol1000letiya/archive-evidence-toolkit/actions/workflows/test.yml/badge.svg)](https://github.com/sokol1000letiya/archive-evidence-toolkit/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+
 Archive Evidence Toolkit is a small, reproducible toolkit for turning handwritten archival scans into traceable research data.
 
 It is designed around one rule: a number or quotation is useful only when a researcher can return to the exact source page and see how it was obtained.
