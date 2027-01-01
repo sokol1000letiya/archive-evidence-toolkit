@@ -18,7 +18,7 @@ jobs:
           python-version: '3.12'
       - run: mkdir -p site
       - run: python -m archive_evidence report examples/demo_corpus.jsonl --output site/index.html
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: synthetic-audit-demo
           path: site/index.html
