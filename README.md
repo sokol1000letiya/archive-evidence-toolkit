@@ -54,6 +54,7 @@ python -m archive_evidence report examples/demo_corpus.jsonl --output /tmp/archi
 python -m archive_evidence export examples/sample_records.jsonl --format obsidian --output /tmp/archive.md
 python -m archive_evidence export examples/sample_records.jsonl --format docx --output /tmp/archive.docx
 python -m archive_evidence import /tmp/archive.csv --format csv --output /tmp/reimported.json
+python -m archive_evidence init my-archive --name "My Corpus"
 ```
 
 The input format is JSON Lines: one evidence record per line. CSV and the compact Obsidian export can be imported back into JSON. A complete synthetic example is in `examples/sample_records.jsonl`.
@@ -104,6 +105,21 @@ summary without being counted three times.
 
 For a ready-to-copy profile introduction, see
 [docs/profile-readme-snippet.md](docs/profile-readme-snippet.md).
+
+## Start a new corpus
+
+The repository also includes a domain-neutral [Research Workflow Pack](docs/research-workflow-pack.md),
+copy-ready [prompts](prompts/README.md), and a safe starter layout. The `init`
+command creates only metadata folders and an empty JSONL file; it never copies
+scans or overwrites existing files. Keep unpublished scans in the ignored local
+folder and commit only synthetic examples or approved research data.
+
+An optional ChatGPT/MCP adapter is described in
+[docs/mcp-architecture.md](docs/mcp-architecture.md). MCP is not required: the
+CLI remains the reference workflow and is the safer default for private scans.
+If needed, install the isolated extra with
+`python -m pip install 'archive-evidence-toolkit[mcp]'` and run
+`archive-evidence-mcp`.
 
 ## Research-software guarantees
 

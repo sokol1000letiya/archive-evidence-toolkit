@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from pathlib import Path
 
 from .io import (audit_operations, duplicates, load_csv, load_jsonl, load_obsidian, review_queue, validate, write_audit, write_csv, write_docx,
                  write_html_report, write_json, write_markdown, write_obsidian)
@@ -15,6 +16,10 @@ def main(argv: list[str] | None = None) -> int:
     for name in ("validate", "deduplicate"):
         command = sub.add_parser(name)
         command.add_argument("input")
+
+    init = sub.add_parser("init", help="create a safe, empty research project scaffold")
+    init.add_argument("directory", help="directory to create")
+    init.add_argument("--name", default="My Archive Project", help="project title")
 
     review = sub.add_parser("review")
     review.add_argument("input")
@@ -39,6 +44,28 @@ def main(argv: list[str] | None = None) -> int:
     export.add_argument("--output", required=True)
 
     args = parser.parse_args(argv)
+    if args.command == "init":
+        root = Path(args.directory)
+        files = {
+            "README.md": f"# {args.name}\n\nCreated with Archive Evidence Toolkit. Put private scans outside version control.\n\n## Workflow\n\n1. Copy the prompts from the toolkit repository.\n2. Add one JSONL evidence record per observation.\n3. Run `archive-evidence validate data/records.jsonl`.\n4. Review the audit before calculating totals.\n",
+            ".gitignore": "data/scans/\ndata/private/\n*.pdf\n*.png\n*.jpg\n.env\n",
+            "data/records.jsonl": "# Add one JSON object per line. See schema/evidence-record.schema.json in the toolkit.\n",
+            "data/.gitkeep": "",
+            "notes/.gitkeep": "",
+            "exports/.gitkeep": "",
+        }
+        created = 0
+        skipped = 0
+        for relative, content in files.items():
+            target = root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if target.exists():
+                skipped += 1
+                continue
+            target.write_text(content, encoding="utf-8")
+            created += 1
+        print(f"initialized {root} ({created} created, {skipped} existing)")
+        return 0
     if args.command == "import":
         records = load_csv(args.input) if args.format == "csv" else load_obsidian(args.input)
         write_json(records, args.output)

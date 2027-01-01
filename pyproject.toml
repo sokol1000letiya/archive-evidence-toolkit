@@ -11,6 +11,7 @@ requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [{name = "Archive Evidence Toolkit maintainers"}]
 dependencies = []
+optional-dependencies = {mcp = ["mcp>=1.0"]}
 keywords = ["digital-humanities", "archival-research", "handwriting", "provenance", "research-software"]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -28,6 +29,7 @@ Issues = "https://github.com/sokol1000letiya/archive-evidence-toolkit/issues"
 
 [project.scripts]
 archive-evidence = "archive_evidence.cli:main"
+archive-evidence-mcp = "archive_evidence.mcp_server:main"
 
 [tool.setuptools.packages.find]
 include = ["archive_evidence*"]

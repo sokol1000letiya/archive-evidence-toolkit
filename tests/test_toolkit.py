@@ -91,6 +91,18 @@ class ToolkitTests(unittest.TestCase):
                 ]), 0)
             self.assertIn("DEMO-OP-001", target.read_text(encoding="utf-8"))
 
+    def test_cli_init_is_non_destructive(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "project"
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(main(["init", str(target), "--name", "Demo Corpus"]), 0)
+            self.assertIn("Demo Corpus", (target / "README.md").read_text(encoding="utf-8"))
+            records = target / "data" / "records.jsonl"
+            records.write_text("keep this\n", encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(main(["init", str(target), "--name", "Changed"]), 0)
+            self.assertEqual(records.read_text(encoding="utf-8"), "keep this\n")
+
     def test_demo_corpus_benchmark_properties(self):
         records = load_jsonl("examples/demo_corpus.jsonl")
         audits = audit_operations(records)
