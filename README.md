@@ -124,6 +124,9 @@ See [docs/chatgpt-integration.md](docs/chatgpt-integration.md) for the exact
 boundary between the ready local workflow and a future hosted app.
 Release details for the current tagged version are in
 [docs/release-notes-v0.5.1.md](docs/release-notes-v0.5.1.md).
+For the Obsidian workflow, start with
+[docs/obsidian-setup.md](docs/obsidian-setup.md) and copy the synthetic
+[starter vault](obsidian-vault/README.md).
 
 ## Research-software guarantees
 

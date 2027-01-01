@@ -153,6 +153,29 @@ class ToolkitTests(unittest.TestCase):
         fields = set(schema["properties"])
         self.assertTrue({"source_id", "operation_id", "source_pdf", "uncertainty", "review_status"}.issubset(fields))
 
+    def test_obsidian_starter_vault_is_synthetic_and_structured(self):
+        root = Path("obsidian-vault")
+        expected = [
+            root / "README.md",
+            root / "Sources/SRC-DEMO-0001.md",
+            root / "Evidence/Operations/OP-DEMO-1812-04-001.md",
+            root / "Summaries/Years/YEAR-1812.md",
+            root / "Reviews/REVIEW-DEMO-0001.md",
+            root / "Templates/Source.md",
+            root / "Templates/Operation.md",
+            root / "Templates/Year Summary.md",
+            root / "Dashboard/Research Dashboard.md",
+        ]
+        for path in expected:
+            self.assertTrue(path.is_file(), path)
+        text = "\n".join(path.read_text(encoding="utf-8") for path in expected)
+        self.assertIn("source_id: SRC-DEMO-0001", text)
+        self.assertIn("operation_id: OP-DEMO-1812-04-001", text)
+        self.assertIn("#page=12", text)
+        for forbidden in ("и-49", "i49", "private scan", "канамат"):
+            self.assertNotIn(forbidden, text.lower())
+        self.assertGreaterEqual(text.count("```dataview"), 3)
+
 
 if __name__ == "__main__":
     unittest.main()
