@@ -7,6 +7,7 @@
 - added an optional MCP adapter for local validation, audits, review queues and exports;
 - restricted MCP file access to the configured local project root and added `init_project`;
 - added synthetic-fixture tests for the MCP local operations.
+- documented ChatGPT/other-assistant onboarding and the hosted-app boundary.
 - kept the CLI as the reference workflow; no scans or private corpus data were added.
 
 ## 0.4.5 - 2027-01-01

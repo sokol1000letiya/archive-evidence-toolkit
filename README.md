@@ -120,6 +120,8 @@ CLI remains the reference workflow and is the safer default for private scans.
 If needed, install the isolated extra with
 `python -m pip install 'archive-evidence-toolkit[mcp]'` and run
 `ARCHIVE_EVIDENCE_ROOT=/path/to/project archive-evidence-mcp`.
+See [docs/chatgpt-integration.md](docs/chatgpt-integration.md) for the exact
+boundary between the ready local workflow and a future hosted app.
 
 ## Research-software guarantees
 
