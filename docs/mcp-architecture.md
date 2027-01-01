@@ -44,6 +44,10 @@ never upload scans, and require explicit confirmation before overwriting a file.
 4. Document authentication, local deployment and data-retention limits before
    any hosted demo is considered.
 
+The repository includes a manual release workflow for building and publishing
+to PyPI. Creating a GitHub Release or enabling automatic tagged releases should
+be done only after explicitly reviewing the required GitHub Actions permissions.
+
 ## Definition of done for a hosted ChatGPT app
 
 The repository's local adapter is not yet a hosted official ChatGPT app. A
