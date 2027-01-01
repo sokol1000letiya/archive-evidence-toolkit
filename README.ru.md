@@ -1,5 +1,9 @@
 # Archive Evidence Toolkit
 
+**Проверяемая расшифровка и provenance для рукописных архивов** — инструмент
+для транскрипции, ссылок на источники и цифровой гуманитаристики без двойного
+счёта повторных записей.
+
 [![Тесты](https://github.com/sokol1000letiya/archive-evidence-toolkit/actions/workflows/test.yml/badge.svg)](https://github.com/sokol1000letiya/archive-evidence-toolkit/actions/workflows/test.yml)
 [![Лицензия: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 

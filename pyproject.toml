@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "archive-evidence-toolkit"
 version = "0.4.2"
-description = "Traceable, reviewable data extraction for handwritten archival sources"
+description = "Traceable transcription, provenance, and duplicate-safe audits for handwritten archives"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}

@@ -1,5 +1,9 @@
 # Archive Evidence Toolkit
 
+**Traceable transcription and provenance for handwritten archives** — a
+duplicate-safe research toolkit for archival evidence, source citation and
+digital humanities workflows.
+
 [![Tests](https://github.com/sokol1000letiya/archive-evidence-toolkit/actions/workflows/test.yml/badge.svg)](https://github.com/sokol1000letiya/archive-evidence-toolkit/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
@@ -111,6 +115,12 @@ This is an evidence-organization toolkit, not an OCR engine, an automatic
 historian, or a replacement for reading the scan. Human review remains part of
 the workflow. The package does not claim that a normalized value is correct
 unless a researcher records and approves that decision.
+
+### Search terms
+
+`handwritten archives` · `archival transcription` · `historical documents` ·
+`research data provenance` · `digital humanities` · `source citation` ·
+`duplicate-safe audit`
 
 ## Why this project exists
 
