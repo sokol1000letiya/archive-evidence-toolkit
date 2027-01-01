@@ -9,7 +9,7 @@ from unittest import mock
 from pathlib import Path
 
 from archive_evidence.cli import main
-from archive_evidence.mcp_server import _safe_path, _transport_config, audit_local, export_local, review_local, validate_local
+from archive_evidence.mcp_server import _safe_path, _transport_config, health_status, audit_local, export_local, review_local, validate_local
 from archive_evidence.io import (audit_operations, duplicates, load_csv, load_jsonl, load_obsidian, parse_locator,
                                  parse_locator_details,
                                  review_queue, validate, write_csv, write_docx, write_markdown,
@@ -125,6 +125,11 @@ class ToolkitTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 _transport_config()
 
+    def test_health_status_is_configuration_only(self):
+        with mock.patch.dict(os.environ, {"MCP_TRANSPORT": "stdio", "MCP_HOST": "127.0.0.1", "MCP_PORT": "8000"}, clear=False):
+            self.assertTrue(health_status()["ok"])
+            self.assertEqual(health_status()["transport"], "stdio")
+
     def test_mcp_local_operations_use_synthetic_fixture(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -188,6 +193,14 @@ class ToolkitTests(unittest.TestCase):
         for forbidden in ("и-49", "i49", "private scan", "канамат"):
             self.assertNotIn(forbidden, text.lower())
         self.assertGreaterEqual(text.count("```dataview"), 3)
+
+    def test_remote_deployment_kit_has_no_real_secret_or_scan(self):
+        for path in (Path("Dockerfile"), Path("docker-compose.yml"), Path(".env.example"),
+                     Path("deploy/nginx-mcp.conf.example"), Path("docs/remote-deployment.md")):
+            self.assertTrue(path.is_file(), path)
+        env = Path(".env.example").read_text(encoding="utf-8")
+        self.assertIn("MCP_AUTH_TOKEN=replace-with-a-long-random-secret", env)
+        self.assertNotIn("Bearer sk-", Path("deploy/nginx-mcp.conf.example").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

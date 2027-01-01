@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from pathlib import Path
 
 from .cli import initialize_project
@@ -73,8 +74,7 @@ def build_server():
     def health() -> str:
         """Return a small liveness/readiness response without reading archive data."""
         transport, host, port = _transport_config()
-        return json.dumps({"ok": True, "service": "archive-evidence-toolkit", "transport": transport,
-                           "host": host, "port": port}, ensure_ascii=False)
+        return json.dumps(health_status(), ensure_ascii=False)
 
     @server.tool()
     def init_project(directory: str, name: str = "My Archive Project") -> str:
@@ -126,7 +126,17 @@ def _transport_config() -> tuple[str, str, int]:
     return transport, host, port
 
 
+def health_status() -> dict[str, object]:
+    """Return configuration-only readiness information."""
+    transport, host, port = _transport_config()
+    return {"ok": True, "service": "archive-evidence-toolkit", "transport": transport,
+            "host": host, "port": port}
+
+
 def main() -> None:  # pragma: no cover - transport is provided by optional MCP package
+    if "--health" in sys.argv[1:]:
+        print(json.dumps(health_status(), ensure_ascii=False))
+        return
     transport, host, port = _transport_config()
     server = build_server()
     if transport == "stdio":

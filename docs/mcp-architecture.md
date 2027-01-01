@@ -78,5 +78,8 @@ deployment is complete only when the operator supplies a public HTTPS endpoint,
 authentication and least-privilege storage, a privacy notice, Apps SDK/MCP
 validation in a test workspace, and a documented deletion/retention policy.
 
+The reproducible container and proxy checklist are in
+[docs/remote-deployment.md](remote-deployment.md).
+
 MCP is therefore an adapter, not a requirement and not a substitute for source
 criticism. Users can ignore it entirely and still obtain the full workflow.
