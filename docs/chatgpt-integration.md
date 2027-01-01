@@ -8,10 +8,12 @@ the ignored local folder, and use the prompts in `prompts/`. The assistant may
 propose readings and structured fields; the local CLI validates and audits the
 result.
 
-The optional local MCP process exposes the same deterministic operations to a
-compatible client. It is deliberately local: set `ARCHIVE_EVIDENCE_ROOT` to a
-project folder and do not give the process a directory containing unrelated
-private files.
+The MCP process exposes the same deterministic operations to a compatible
+client. By default it uses local stdio. A remote streamable-HTTP/SSE endpoint
+is available only after explicitly setting `MCP_ALLOW_REMOTE=1` and
+`MCP_AUTH_TOKEN`; place it behind HTTPS and a token-validating proxy. Set
+`ARCHIVE_EVIDENCE_ROOT` to a dedicated project folder and do not give the
+process a directory containing unrelated private files.
 
 ## What is not included
 
@@ -28,7 +30,7 @@ unpublished archival scans.
 | Individual researcher with private scans | Local CLI + prompt pack |
 | Research group with a shared approved corpus | Local MCP on a controlled machine |
 | Public demo or teaching workshop | Synthetic fixtures only |
-| Hosted ChatGPT app | Separate deployment project after privacy review |
+| Hosted ChatGPT app | Separate HTTPS deployment after privacy review and client approval |
 
 The source of truth remains the JSONL record model and its page-level locators;
 the AI interface is replaceable.

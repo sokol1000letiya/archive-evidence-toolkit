@@ -9,7 +9,7 @@ from unittest import mock
 from pathlib import Path
 
 from archive_evidence.cli import main
-from archive_evidence.mcp_server import _safe_path, audit_local, export_local, review_local, validate_local
+from archive_evidence.mcp_server import _safe_path, _transport_config, audit_local, export_local, review_local, validate_local
 from archive_evidence.io import (audit_operations, duplicates, load_csv, load_jsonl, load_obsidian, parse_locator,
                                  parse_locator_details,
                                  review_queue, validate, write_csv, write_docx, write_markdown,
@@ -112,6 +112,18 @@ class ToolkitTests(unittest.TestCase):
             self.assertEqual(_safe_path("data/records.jsonl", root=root), (root / "data/records.jsonl").resolve())
             with self.assertRaises(ValueError):
                 _safe_path("../outside.jsonl", root=root)
+
+    def test_remote_mcp_requires_explicit_opt_in_and_token(self):
+        with mock.patch.dict(os.environ, {"MCP_TRANSPORT": "streamable-http", "MCP_ALLOW_REMOTE": "0", "MCP_AUTH_TOKEN": ""}, clear=False):
+            with self.assertRaises(RuntimeError):
+                _transport_config()
+        with mock.patch.dict(os.environ, {"MCP_TRANSPORT": "streamable-http", "MCP_ALLOW_REMOTE": "1", "MCP_AUTH_TOKEN": "test-token", "MCP_HOST": "0.0.0.0", "MCP_PORT": "8765"}, clear=False):
+            self.assertEqual(_transport_config(), ("streamable-http", "0.0.0.0", 8765))
+
+    def test_transport_config_rejects_unknown_transport(self):
+        with mock.patch.dict(os.environ, {"MCP_TRANSPORT": "nope"}, clear=False):
+            with self.assertRaises(ValueError):
+                _transport_config()
 
     def test_mcp_local_operations_use_synthetic_fixture(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -1,7 +1,13 @@
-"""Optional MCP adapter for local Archive Evidence Toolkit projects.
+"""MCP adapter for Archive Evidence Toolkit projects.
 
 This module is intentionally an extra dependency. The CLI remains the reference
 workflow, so users who never need ChatGPT integration do not install MCP.
+
+The default transport is stdio and remains local.  A remote transport can be
+enabled explicitly with ``MCP_TRANSPORT=streamable-http`` (or ``sse``),
+``MCP_ALLOW_REMOTE=1`` and a non-empty ``MCP_AUTH_TOKEN``.  Authentication is
+normally enforced by the MCP host/reverse proxy; refusing to start without an
+explicit token prevents an accidental unauthenticated public endpoint.
 """
 
 from __future__ import annotations
@@ -64,6 +70,13 @@ def build_server():
     server = FastMCP("archive-evidence-toolkit")
 
     @server.tool()
+    def health() -> str:
+        """Return a small liveness/readiness response without reading archive data."""
+        transport, host, port = _transport_config()
+        return json.dumps({"ok": True, "service": "archive-evidence-toolkit", "transport": transport,
+                           "host": host, "port": port}, ensure_ascii=False)
+
+    @server.tool()
     def init_project(directory: str, name: str = "My Archive Project") -> str:
         """Create an empty local project scaffold without overwriting files."""
         target = _safe_path(directory)
@@ -93,8 +106,40 @@ def build_server():
     return server
 
 
+def _transport_config() -> tuple[str, str, int]:
+    """Read and validate transport settings without starting a server."""
+    transport = os.environ.get("MCP_TRANSPORT", "stdio").strip().lower()
+    if transport not in {"stdio", "streamable-http", "sse"}:
+        raise ValueError("MCP_TRANSPORT must be stdio, streamable-http or sse")
+    host = os.environ.get("MCP_HOST", "127.0.0.1").strip() or "127.0.0.1"
+    try:
+        port = int(os.environ.get("MCP_PORT", "8000"))
+    except ValueError as exc:
+        raise ValueError("MCP_PORT must be an integer") from exc
+    if not 1 <= port <= 65535:
+        raise ValueError("MCP_PORT must be between 1 and 65535")
+    if transport != "stdio":
+        if os.environ.get("MCP_ALLOW_REMOTE", "0").lower() not in {"1", "true", "yes"}:
+            raise RuntimeError("remote MCP requires MCP_ALLOW_REMOTE=1")
+        if not os.environ.get("MCP_AUTH_TOKEN", "").strip():
+            raise RuntimeError("remote MCP requires MCP_AUTH_TOKEN; put auth in the MCP host or reverse proxy")
+    return transport, host, port
+
+
 def main() -> None:  # pragma: no cover - transport is provided by optional MCP package
-    build_server().run()
+    transport, host, port = _transport_config()
+    server = build_server()
+    if transport == "stdio":
+        server.run(transport="stdio")
+        return
+    # FastMCP reads host/port from its constructor in current SDK releases.
+    # Keep the call compatible with older releases that accept transport only.
+    try:
+        server.settings.host = host
+        server.settings.port = port
+    except AttributeError:
+        pass
+    server.run(transport=transport)
 
 
 if __name__ == "__main__":
