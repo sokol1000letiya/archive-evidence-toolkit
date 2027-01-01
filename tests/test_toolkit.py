@@ -157,6 +157,7 @@ class ToolkitTests(unittest.TestCase):
         root = Path("obsidian-vault")
         expected = [
             root / "README.md",
+            root / "Scans/README.md",
             root / "Sources/SRC-DEMO-0001.md",
             root / "Evidence/Operations/OP-DEMO-1812-04-001.md",
             root / "Summaries/Years/YEAR-1812.md",
