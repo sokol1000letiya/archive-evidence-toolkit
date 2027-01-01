@@ -1,3 +1,3 @@
 """Traceable evidence records for handwritten archival research."""
 
-__version__ = "0.4.2"
+__version__ = "0.4.5"

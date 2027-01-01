@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.5 - 2027-01-01
+
+- added a public synthetic case study explaining source, operation and summary layers;
+- added a social-preview SVG for repository sharing;
+- aligned package metadata with the current discoverability release.
+
 ## 0.3.0 - 2026-12-03
 
 - Added a reproducible offline synthetic demo script.

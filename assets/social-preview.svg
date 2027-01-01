@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+  <title id="title">Archive Evidence Toolkit</title>
+  <desc id="desc">Traceable transcription and provenance for handwritten archives</desc>
+  <rect width="1280" height="640" fill="#0f172a"/>
+  <rect x="72" y="72" width="1136" height="496" rx="28" fill="#172554" stroke="#60a5fa" stroke-width="3"/>
+  <path d="M150 190h240M150 240h310M150 290h190" stroke="#93c5fd" stroke-width="16" stroke-linecap="round"/>
+  <path d="M150 390h340M150 440h280" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"/>
+  <text x="560" y="245" fill="#f8fafc" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="700">Archive Evidence</text>
+  <text x="560" y="315" fill="#f8fafc" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="700">Toolkit</text>
+  <text x="560" y="385" fill="#bfdbfe" font-family="Arial, Helvetica, sans-serif" font-size="27">Traceable transcription · provenance · duplicate-safe audits</text>
+  <text x="560" y="438" fill="#bfdbfe" font-family="Arial, Helvetica, sans-serif" font-size="27">for handwritten archives and digital humanities</text>
+</svg>

@@ -18,7 +18,7 @@ Primary maintainer.
 
 ## Current status
 
-Version 0.4.2 is a public research-software release with a validated evidence
+Version 0.4.5 is a public research-software release with a validated evidence
 model, thirteen unit tests, duplicate-aware operation audits, CSV/JSON/Markdown/
 Obsidian/DOCX exports, a reproducible offline demo, CI, a public roadmap and
 contributor/security guidance. The repository intentionally contains only

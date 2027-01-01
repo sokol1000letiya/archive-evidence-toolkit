@@ -96,6 +96,12 @@ to each successful Actions run as a downloadable artifact. It contains no
 private scans and no external JavaScript or tracking code. GitHub Pages can be
 enabled later if a hosted URL is needed.
 
+## Synthetic case study
+
+See [docs/case-study.md](docs/case-study.md) for a complete, domain-neutral
+example showing how one transaction can appear in a letter, ledger and annual
+summary without being counted three times.
+
 ## Research-software guarantees
 
 - **Traceability:** every numeric or textual observation can point to a PDF page,
