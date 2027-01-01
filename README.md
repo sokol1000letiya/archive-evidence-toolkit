@@ -102,6 +102,9 @@ See [docs/case-study.md](docs/case-study.md) for a complete, domain-neutral
 example showing how one transaction can appear in a letter, ledger and annual
 summary without being counted three times.
 
+For a ready-to-copy profile introduction, see
+[docs/profile-readme-snippet.md](docs/profile-readme-snippet.md).
+
 ## Research-software guarantees
 
 - **Traceability:** every numeric or textual observation can point to a PDF page,
