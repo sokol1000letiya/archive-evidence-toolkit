@@ -15,9 +15,11 @@ python -m pip install 'archive-evidence-toolkit[mcp]'
 archive-evidence-mcp
 ```
 
-The adapter exposes local-file tools for validation, duplicate-safe auditing,
-the human review queue and exports. It does not expose a scan-upload tool and it
-does not auto-approve uncertain readings.
+Set `ARCHIVE_EVIDENCE_ROOT` to the local project directory before starting the
+server. Relative paths are resolved under that directory and paths outside it
+are rejected. The adapter exposes local-file tools for project initialization,
+validation, duplicate-safe auditing, the human review queue and exports. It does
+not expose a scan-upload tool and it does not auto-approve uncertain readings.
 
 ## Tool surface
 
@@ -41,6 +43,14 @@ never upload scans, and require explicit confirmation before overwriting a file.
 3. Test it against the synthetic fixtures only.
 4. Document authentication, local deployment and data-retention limits before
    any hosted demo is considered.
+
+## Definition of done for a hosted ChatGPT app
+
+The repository's local adapter is not yet a hosted official ChatGPT app. A
+future hosted deployment is complete only when it has a public HTTPS endpoint,
+authentication and least-privilege storage, a privacy notice, Apps SDK/MCP
+validation in a test workspace, and a documented deletion/retention policy.
+Until those conditions exist, use the local CLI or local MCP process.
 
 MCP is therefore an adapter, not a requirement and not a substitute for source
 criticism. Users can ignore it entirely and still obtain the full workflow.

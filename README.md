@@ -119,7 +119,7 @@ An optional ChatGPT/MCP adapter is described in
 CLI remains the reference workflow and is the safer default for private scans.
 If needed, install the isolated extra with
 `python -m pip install 'archive-evidence-toolkit[mcp]'` and run
-`archive-evidence-mcp`.
+`ARCHIVE_EVIDENCE_ROOT=/path/to/project archive-evidence-mcp`.
 
 ## Research-software guarantees
 

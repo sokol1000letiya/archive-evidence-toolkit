@@ -9,6 +9,30 @@ from .io import (audit_operations, duplicates, load_csv, load_jsonl, load_obsidi
                  write_html_report, write_json, write_markdown, write_obsidian)
 
 
+def initialize_project(directory: str | Path, name: str = "My Archive Project") -> tuple[int, int]:
+    """Create a non-destructive local project scaffold."""
+    root = Path(directory)
+    files = {
+        "README.md": f"# {name}\n\nCreated with Archive Evidence Toolkit. Put private scans outside version control.\n\n## Workflow\n\n1. Copy the prompts from the toolkit repository.\n2. Add one JSONL evidence record per observation.\n3. Run `archive-evidence validate data/records.jsonl`.\n4. Review the audit before calculating totals.\n",
+        ".gitignore": "data/scans/\ndata/private/\n*.pdf\n*.png\n*.jpg\n.env\n",
+        "data/records.jsonl": "# Add one JSON object per line. See schema/evidence-record.schema.json in the toolkit.\n",
+        "data/.gitkeep": "",
+        "notes/.gitkeep": "",
+        "exports/.gitkeep": "",
+    }
+    created = 0
+    skipped = 0
+    for relative, content in files.items():
+        target = root / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if target.exists():
+            skipped += 1
+            continue
+        target.write_text(content, encoding="utf-8")
+        created += 1
+    return created, skipped
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="archive-evidence")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -45,26 +69,8 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     if args.command == "init":
-        root = Path(args.directory)
-        files = {
-            "README.md": f"# {args.name}\n\nCreated with Archive Evidence Toolkit. Put private scans outside version control.\n\n## Workflow\n\n1. Copy the prompts from the toolkit repository.\n2. Add one JSONL evidence record per observation.\n3. Run `archive-evidence validate data/records.jsonl`.\n4. Review the audit before calculating totals.\n",
-            ".gitignore": "data/scans/\ndata/private/\n*.pdf\n*.png\n*.jpg\n.env\n",
-            "data/records.jsonl": "# Add one JSON object per line. See schema/evidence-record.schema.json in the toolkit.\n",
-            "data/.gitkeep": "",
-            "notes/.gitkeep": "",
-            "exports/.gitkeep": "",
-        }
-        created = 0
-        skipped = 0
-        for relative, content in files.items():
-            target = root / relative
-            target.parent.mkdir(parents=True, exist_ok=True)
-            if target.exists():
-                skipped += 1
-                continue
-            target.write_text(content, encoding="utf-8")
-            created += 1
-        print(f"initialized {root} ({created} created, {skipped} existing)")
+        created, skipped = initialize_project(args.directory, args.name)
+        print(f"initialized {args.directory} ({created} created, {skipped} existing)")
         return 0
     if args.command == "import":
         records = load_csv(args.input) if args.format == "csv" else load_obsidian(args.input)

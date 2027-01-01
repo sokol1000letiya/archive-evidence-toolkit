@@ -2,11 +2,14 @@ import json
 import io
 import contextlib
 import json
+import os
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 from archive_evidence.cli import main
+from archive_evidence.mcp_server import _safe_path, audit_local, export_local, review_local, validate_local
 from archive_evidence.io import (audit_operations, duplicates, load_csv, load_jsonl, load_obsidian, parse_locator,
                                  parse_locator_details,
                                  review_queue, validate, write_csv, write_docx, write_markdown,
@@ -102,6 +105,28 @@ class ToolkitTests(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(main(["init", str(target), "--name", "Changed"]), 0)
             self.assertEqual(records.read_text(encoding="utf-8"), "keep this\n")
+
+    def test_mcp_paths_stay_inside_local_root(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.assertEqual(_safe_path("data/records.jsonl", root=root), (root / "data/records.jsonl").resolve())
+            with self.assertRaises(ValueError):
+                _safe_path("../outside.jsonl", root=root)
+
+    def test_mcp_local_operations_use_synthetic_fixture(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "records.jsonl"
+            source.write_text(Path("examples/sample_records.jsonl").read_text(encoding="utf-8"), encoding="utf-8")
+            with contextlib.ExitStack() as stack:
+                stack.enter_context(mock.patch.dict(os.environ, {"ARCHIVE_EVIDENCE_ROOT": str(root)}))
+                self.assertTrue(validate_local(str(source))["valid"])
+                self.assertEqual(len(audit_local(str(source))), 1)
+                self.assertEqual(len(review_local(str(source))), 1)
+                output = root / "export.md"
+                result = export_local(str(source), str(output))
+                self.assertTrue(result["written"])
+                self.assertTrue(output.exists())
 
     def test_demo_corpus_benchmark_properties(self):
         records = load_jsonl("examples/demo_corpus.jsonl")
