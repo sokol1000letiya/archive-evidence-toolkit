@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 - 2027-01-01
+
+- added a reusable, domain-neutral workflow guide and five privacy-aware prompts;
+- added `archive-evidence init` for a non-destructive local project scaffold;
+- added an optional MCP adapter for local validation, audits, review queues and exports;
+- kept the CLI as the reference workflow; no scans or private corpus data were added.
+
 ## 0.4.5 - 2027-01-01
 
 - added a public synthetic case study explaining source, operation and summary layers;
