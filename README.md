@@ -122,6 +122,8 @@ If needed, install the isolated extra with
 `ARCHIVE_EVIDENCE_ROOT=/path/to/project archive-evidence-mcp`.
 See [docs/chatgpt-integration.md](docs/chatgpt-integration.md) for the exact
 boundary between the ready local workflow and a future hosted app.
+Release details for the current tagged version are in
+[docs/release-notes-v0.5.1.md](docs/release-notes-v0.5.1.md).
 
 ## Research-software guarantees
 
