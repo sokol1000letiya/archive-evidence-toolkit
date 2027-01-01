@@ -27,4 +27,7 @@ untrusted contributor's code run with repository credentials.
 - [ ] schema changes are documented in `CHANGELOG.md`;
 - [ ] public fixtures contain no private or project-specific identifiers;
 - [ ] README and `CITATION.cff` describe the released version;
+- [ ] the public case study and social-preview asset contain synthetic material only;
+- [ ] the GitHub release is created from the matching tag;
+- [ ] PyPI publishing is run only from the protected release environment;
 - [ ] release notes state known limitations and unresolved uncertainty.
